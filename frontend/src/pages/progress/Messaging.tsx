@@ -1,0 +1,68 @@
+import { useState } from "react";
+import { Send } from "lucide-react";
+import { Button, Card, SectionHeading } from "../../components/ui";
+import { useApp } from "../../lib/store";
+import { CARE_TEAM, CHILDREN, JOURNAL } from "../../mock/data";
+
+export default function Messaging() {
+  const { activeChildId, session } = useApp();
+  const child = CHILDREN.find((c) => c.id === activeChildId) ?? CHILDREN[0];
+  const [entries, setEntries] = useState(JOURNAL.filter((j) => j.childId === activeChildId));
+  const [draft, setDraft] = useState("");
+
+  function send() {
+    if (!draft.trim()) return;
+    setEntries((e) => [
+      ...e,
+      {
+        id: `local-${Date.now()}`,
+        author: session?.name ?? "You",
+        role: session?.role ?? "parent",
+        childId: activeChildId,
+        date: new Date().toISOString().slice(0, 10),
+        message: draft.trim(),
+      },
+    ]);
+    setDraft("");
+  }
+
+  return (
+    <div data-accent="coral">
+      <SectionHeading title="Care team journal" subtitle={`Shared timeline between you and ${child.name}'s therapist.`} />
+
+      <Card className="mb-4 bg-cream-100 border-none">
+        <p className="text-sm text-ink-soft m-0">
+          Care team: {CARE_TEAM.map((t) => `${t.name} (${t.specialty})`).join(", ")}
+        </p>
+      </Card>
+
+      <div className="flex flex-col gap-3 mb-6">
+        {entries.map((e) => (
+          <Card key={e.id} className={e.role === "therapist" ? "border-sage-100" : "border-coral-100"}>
+            <div className="flex items-center justify-between mb-1">
+              <p className="font-semibold text-ink m-0 text-sm">
+                {e.author} <span className="text-ink-faint font-normal capitalize">· {e.role}</span>
+              </p>
+              <span className="text-ink-faint text-xs">{e.date}</span>
+            </div>
+            <p className="text-ink-soft text-[15px] m-0">{e.message}</p>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <p className="text-sm font-semibold text-ink mb-2">Add to the journal</p>
+        <textarea
+          value={draft}
+          onChange={(ev) => setDraft(ev.target.value)}
+          rows={3}
+          placeholder="Share an update, ask a question…"
+          className="w-full rounded-xl border border-border p-3 outline-none focus:border-coral-500 resize-none"
+        />
+        <Button className="mt-3" onClick={send} disabled={!draft.trim()}>
+          <Send size={16} /> Send
+        </Button>
+      </Card>
+    </div>
+  );
+}
