@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* ============================================================
+   UMEED DESIGN TOKENS
+   Rule 1: blue is scoped to trust surfaces only (consent, privacy,
+   the trust-thread inside generation progress).
+   Rule 2: one accent active per screen — set via [data-accent] on
+   the screen root, consumed as var(--accent) by components.
+   ============================================================ */
+
+@theme {
+  --font-sans: "Lexend", "Lexend-fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Cream base */
+  --color-cream: #fbf6ec;
+  --color-cream-100: #f5efe0;
+  --color-cream-200: #efe6d2;
+  --color-paper: #fffdf8;
+  --color-ink: #3d3a34;
+  --color-ink-soft: #6b675e;
+  --color-ink-faint: #8f8b7f;
+  --color-border: #e7dfcb;
+
+  /* Coral / peach */
+  --color-coral-50: #fdf0e9;
+  --color-coral-100: #fbdfd0;
+  --color-coral-300: #f0a386;
+  --color-coral-500: #e07a52;
+  --color-coral-600: #c8623d;
+  --color-coral-700: #a54f31;
+
+  /* Buttery yellow */
+  --color-yellow-50: #fbf3dc;
+  --color-yellow-100: #f6e6b4;
+  --color-yellow-300: #eecb69;
+  --color-yellow-500: #dfab3a;
+  --color-yellow-600: #c1902a;
+
+  /* Sage green */
+  --color-sage-50: #eef3e8;
+  --color-sage-100: #dbe6cd;
+  --color-sage-300: #a9c497;
+  --color-sage-500: #7fa068;
+  --color-sage-600: #648152;
+
+  /* Trust blue — scoped only */
+  --color-trust-50: #e9f1f9;
+  --color-trust-100: #cfe2f2;
+  --color-trust-300: #93bade;
+  --color-trust-500: #4f84b0;
+  --color-trust-600: #396890;
+  --color-trust-700: #2a4c6b;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Screen-scoped accent variable. Default = coral (the warm default). */
+[data-accent="coral"] { --accent: var(--color-coral-500); --accent-soft: var(--color-coral-50); --accent-strong: var(--color-coral-600); --accent-ring: var(--color-coral-300); }
+[data-accent="yellow"] { --accent: var(--color-yellow-500); --accent-soft: var(--color-yellow-50); --accent-strong: var(--color-yellow-600); --accent-ring: var(--color-yellow-300); }
+[data-accent="sage"] { --accent: var(--color-sage-500); --accent-soft: var(--color-sage-50); --accent-strong: var(--color-sage-600); --accent-ring: var(--color-sage-300); }
+[data-accent="trust"] { --accent: var(--color-trust-500); --accent-soft: var(--color-trust-50); --accent-strong: var(--color-trust-700); --accent-ring: var(--color-trust-300); }
+
+/* Reduced motion: user toggle (Settings) adds this to <html>, in addition
+   to respecting the OS-level prefers-reduced-motion automatically. */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Large-text accessibility toggle scales the whole app up a step */
+html.text-large body { font-size: 19px; }
+html.text-xl body { font-size: 21px; }
+
+/* High contrast accessibility toggle */
+html.high-contrast {
+  --color-ink: #000000;
+  --color-ink-soft: #1a1a1a;
+  --color-border: #4a4a4a;
+}
+
+@keyframes umeed-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes umeed-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+@keyframes umeed-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-float { animation: umeed-float 4s ease-in-out infinite; }
+.animate-breathe { animation: umeed-breathe 3s ease-in-out infinite; }
+.animate-fade-up { animation: umeed-fade-up 0.5s ease-out both; }
+
+/* Focus visibility — never remove outlines for this audience */
+:focus-visible {
+  outline: 3px solid var(--accent, var(--color-coral-500));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-coral-100);
+}
