@@ -8,9 +8,42 @@
   <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
   <style>
     body { margin: 0; overflow: hidden; background: #000; }
+    #vr-hint {
+      position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.75); color: #fff; padding: 8px 18px; border-radius: 20px;
+      font-family: Arial, sans-serif; font-size: 14px; z-index: 1000; pointer-events: none;
+      text-align: center;
+    }
+    .mobile-gate {
+      position: fixed; inset: 0; z-index: 5000;
+      background: #0b0b14; color: #fff;
+      display: none; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center; padding: 24px;
+      font-family: Arial, sans-serif;
+    }
+    .mobile-gate.visible { display: flex; }
+    .mobile-gate .icon { font-size: 56px; margin-bottom: 16px; animation: spin-hint 1.6s ease-in-out infinite; }
+    @keyframes spin-hint { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(90deg); } }
+    #enter-vr-btn {
+      font-size: 20px; padding: 16px 32px; border-radius: 12px; border: none;
+      background: #00E676; color: #06210f; font-weight: bold; cursor: pointer;
+    }
   </style>
 </head>
 <body>
+  <div id="vr-hint">Insert phone into Google Cardboard &middot; look at a card for ~2s to choose</div>
+
+  <!-- Mobile-only gates. Hidden by default; mobile-vr-gate.js shows the
+       right one based on device + orientation. Desktop never sees these. -->
+  <div id="rotate-gate" class="mobile-gate">
+    <div class="icon">📱</div>
+    <p>Rotate your phone sideways to start</p>
+  </div>
+  <div id="enter-vr-gate" class="mobile-gate">
+    <button id="enter-vr-btn">Tap to Enter VR</button>
+    <p style="margin-top:16px; opacity:0.8; font-size:14px;">This turns on fullscreen and head tracking, then insert your phone into the Cardboard.</p>
+  </div>
+
   <a-scene background="color: #2b2b3a" renderer="antialias: true; powerPreference: high-performance; precision: mediump">
 
     <a-assets timeout="20000">
@@ -74,6 +107,7 @@
     <a-light type="directional" position="-1 3 1" intensity="0.45" color="#FFF4E0"></a-light>
   </a-scene>
 
+  <script src="js/mobile-vr-gate.js"></script>
   <script src="js/fix-mixamo-transform.js"></script>
   <script src="js/config.js"></script>
   <script src="js/speech.js"></script>
