@@ -1,7 +1,7 @@
 /**
  * Bootstraps the scene: spawns peer students from config (rather than
- * hand-writing 6 near-identical <a-entity> tags in HTML), then places the
- * teacher and the child's seat.
+ * hand-writing 6 near-identical <a-entity> tags in HTML), then hands off
+ * to the scenario state machine once the scene has loaded.
  */
 (function () {
   function spawnPeers() {
@@ -38,6 +38,7 @@
     spawnPeers();
     placeTeacher();
     placeUser();
+    AuraScenario.run();
   };
 
   if (scene.hasLoaded) start();
