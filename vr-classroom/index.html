@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>AuraVR - Interactive Classroom</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; }
+  </style>
+</head>
+<body>
+  <a-scene background="color: #2b2b3a" renderer="antialias: true; powerPreference: high-performance; precision: mediump">
+
+    <a-assets timeout="20000">
+      <a-asset-item id="classroom-room" src="models/classroom_environment.glb"></a-asset-item>
+      <a-asset-item id="teacher-model" src="models/teacher.glb"></a-asset-item>
+      <a-asset-item id="student-female" src="models/student_female.glb"></a-asset-item>
+      <a-asset-item id="student-male" src="models/student_male.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Static room. Position/rotation left at origin: this is exactly how
+         it sits in the source .blend. -->
+    <a-entity gltf-model="#classroom-room"></a-entity>
+
+    <!-- Child's seat: a real position gets wired in once config.js lands. -->
+    <a-entity id="user-rig">
+      <a-camera position="0 0 0" look-controls="pointerLockEnabled: false" wasd-controls="enabled: false"></a-camera>
+    </a-entity>
+
+    <a-light type="ambient" color="#FFFFFF" intensity="0.8"></a-light>
+    <a-light type="directional" position="-1 3 1" intensity="0.45" color="#FFF4E0"></a-light>
+  </a-scene>
+
+  <script src="js/fix-mixamo-transform.js"></script>
+</body>
+</html>
