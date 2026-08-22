@@ -35,7 +35,7 @@ export default function Landing() {
           </h1>
           <p className="text-lg text-ink-soft mt-5 max-w-lg">
             Umeed creates personalized social story videos and calm VR training scenarios for
-            children with autism, ADHD, and cerebral palsy — with clear progress you and your
+            children with autism, ADHD, and cerebral palsy - with clear progress you and your
             child's care team can see and trust.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
@@ -63,7 +63,7 @@ export default function Landing() {
           <h2 className="text-xl font-semibold text-ink m-0 mb-2">Personalized story videos</h2>
           <p className="text-ink-soft m-0">
             Turn a consented photo into a gentle, familiar-faced story that walks your child
-            through everyday moments — a birthday party, a classroom, a doctor visit — before
+            through everyday moments - a birthday party, a classroom, a doctor visit - before
             they happen for real.
           </p>
         </Card>
@@ -74,7 +74,7 @@ export default function Landing() {
           <h2 className="text-xl font-semibold text-ink m-0 mb-2">Calm VR training</h2>
           <p className="text-ink-soft m-0">
             Low-stimulation, mascot-guided VR scenarios let your child rehearse a classroom,
-            playground, or grocery store at their own pace — with a one-tap pause, always.
+            playground, or grocery store at their own pace - with a one-tap pause, always.
           </p>
         </Card>
       </section>
@@ -86,13 +86,13 @@ export default function Landing() {
             <h2 className="text-xl font-semibold text-ink m-0 mb-1">Built for the whole care team</h2>
             <p className="text-ink-soft m-0">
               Parents and therapists share one journal, one progress view, and one exportable
-              report — so nothing gets lost between home, therapy, and school.
+              report - so nothing gets lost between home, therapy, and school.
             </p>
           </div>
         </Card>
       </section>
 
-      {/* Trust section — the one place blue takes real visual weight on this page */}
+      {/* Trust section - the one place blue takes real visual weight on this page */}
       <section data-accent="trust" className="bg-trust-50 border-y border-trust-100 mt-4">
         <div className="max-w-6xl mx-auto px-6 sm:px-10 py-14">
           <div className="text-center max-w-xl mx-auto mb-10">

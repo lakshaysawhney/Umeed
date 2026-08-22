@@ -43,9 +43,9 @@ export default function Account() {
             <h2 className="text-base font-semibold text-ink m-0">Profile</h2>
           </div>
           <div className="flex flex-col gap-3">
-            <Field label="Name" value={session?.name ?? "—"} />
-            <Field label="Email" value={session?.email ?? "—"} />
-            <Field label="Role" value={session?.role ?? "—"} capitalize />
+            <Field label="Name" value={session?.name ?? "-"} />
+            <Field label="Email" value={session?.email ?? "-"} />
+            <Field label="Role" value={session?.role ?? "-"} capitalize />
           </div>
         </Card>
 

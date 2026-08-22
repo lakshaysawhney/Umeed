@@ -152,8 +152,8 @@ export interface JournalEntry {
 }
 
 export const JOURNAL: JournalEntry[] = [
-  { id: "j1", author: "Dr. Nandini Rao", role: "therapist", childId: "child-1", date: "2026-08-18", message: "Aarav responded really well to the classroom story this week — maintained eye contact during the greeting scene. Suggest trying the transport scenario next." },
-  { id: "j2", author: "You", role: "parent", childId: "child-1", date: "2026-08-19", message: "Watched the doctor visit story together tonight. He said 'okay' when I asked how it felt — small step but a good one!" },
+  { id: "j1", author: "Dr. Nandini Rao", role: "therapist", childId: "child-1", date: "2026-08-18", message: "Aarav responded really well to the classroom story this week - maintained eye contact during the greeting scene. Suggest trying the transport scenario next." },
+  { id: "j2", author: "You", role: "parent", childId: "child-1", date: "2026-08-19", message: "Watched the doctor visit story together tonight. He said 'okay' when I asked how it felt - small step but a good one!" },
   { id: "j3", author: "Dr. Nandini Rao", role: "therapist", childId: "child-1", date: "2026-08-20", message: "Great to hear. Let's log this as steady progress in the ATEC check-in on Friday." },
 ];
 

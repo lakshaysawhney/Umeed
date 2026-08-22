@@ -16,7 +16,7 @@ export default function PreVrBriefing() {
 
         <Mascot mood="calm" size={120} />
         <MascotBubble className="text-left mt-4 mb-6">
-          Hi, it's me. We're about to visit the {scenario.setting.toLowerCase()} together. Take your time —
+          Hi, it's me. We're about to visit the {scenario.setting.toLowerCase()} together. Take your time -
           I'll be right here the whole time, and you can stop whenever you want.
         </MascotBubble>
 
@@ -27,7 +27,7 @@ export default function PreVrBriefing() {
           </div>
           <p className="text-ink-soft text-sm m-0">
             Hold your hand up in front of you, anytime, to pause. A grown-up can also tap the
-            physical button on the side of the headset to exit immediately — no menus, no delay.
+            physical button on the side of the headset to exit immediately - no menus, no delay.
           </p>
         </Card>
 

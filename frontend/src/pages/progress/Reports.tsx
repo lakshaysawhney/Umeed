@@ -60,11 +60,11 @@ export default function Reports() {
         <Card className="bg-paper">
           <h2 className="text-base font-semibold text-ink mb-3">Preview</h2>
           <div className="rounded-xl border border-border p-4 text-sm text-ink-soft bg-cream-100">
-            <p className="font-semibold text-ink mb-1">{child.name} — Progress Summary</p>
+            <p className="font-semibold text-ink mb-1">{child.name} - Progress Summary</p>
             <p className="text-ink-faint text-xs mb-3">Generated for clinicians & schools</p>
             {selected.includes("atec") && (
               <p className="mb-2">
-                <strong>ATEC:</strong> {history.length} check-ins on file, most recent {history[history.length - 1]?.date ?? "—"}.
+                <strong>ATEC:</strong> {history.length} check-ins on file, most recent {history[history.length - 1]?.date ?? "-"}.
               </p>
             )}
             {selected.includes("milestones") && <p className="mb-2"><strong>Milestones:</strong> {milestoneCount} earned.</p>}
@@ -74,7 +74,7 @@ export default function Reports() {
           </div>
           {generated && (
             <p className="text-sage-600 font-medium text-sm mt-4">
-              Report generated ✓ (demo build — download disabled in this preview)
+              Report generated ✓ (demo build - download disabled in this preview)
             </p>
           )}
         </Card>

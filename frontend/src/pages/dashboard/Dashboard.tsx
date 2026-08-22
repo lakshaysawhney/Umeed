@@ -63,7 +63,7 @@ export default function Dashboard() {
             <h2 className="text-lg font-semibold text-ink m-0">Stories</h2>
           </div>
           <p className="text-ink-soft text-sm mb-4">
-            {recentStory ? `Last watched: "${recentStory.title}"` : "No stories yet — create the first one."}
+            {recentStory ? `Last watched: "${recentStory.title}"` : "No stories yet - create the first one."}
           </p>
           <div className="flex gap-2">
             <Link to="/stories/create"><Button>Create a story</Button></Link>

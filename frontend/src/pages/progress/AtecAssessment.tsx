@@ -57,7 +57,7 @@ export default function AtecAssessment() {
     <div data-accent="sage">
       <SectionHeading
         title="ATEC check-in"
-        subtitle={`A short, periodic questionnaire about ${child.name}'s progress — takes about 3 minutes.`}
+        subtitle={`A short, periodic questionnaire about ${child.name}'s progress - takes about 3 minutes.`}
       />
 
       <div className="mb-6 max-w-2xl">

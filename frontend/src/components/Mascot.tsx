@@ -1,5 +1,5 @@
 /**
- * Umeed's mascot — "Bloom".
+ * Umeed's mascot - "Bloom".
  * A soft, round, species-neutral, non-gendered original character.
  * Same silhouette everywhere; only expression/pose + a couple of held
  * props change between moods so it always reads as "the same friend".
@@ -53,7 +53,7 @@ export function Mascot({ mood = "happy", size = 96, className = "", animate = tr
       <MascotFace mood={mood} />
 
       {mood === "calm" && (
-        // a tiny held heart — "I'll be right here"
+        // a tiny held heart - "I'll be right here"
         <path
           d="M60 92 c-4 -5 -12 -4 -12 3 c0 5 6 9 12 13 c6 -4 12 -8 12 -13 c0 -7 -8 -8 -12 -3 z"
           fill="#fff"

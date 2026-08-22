@@ -42,7 +42,7 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <Routes>
-      {/* Auth & onboarding — no shell */}
+      {/* Auth & onboarding - no shell */}
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/onboarding/child" element={<ChildProfileWizard />} />

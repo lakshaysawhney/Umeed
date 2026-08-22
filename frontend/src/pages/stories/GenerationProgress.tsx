@@ -38,7 +38,7 @@ export default function GenerationProgress() {
             {done ? "Your story is ready!" : `Creating "${template.title}"…`}
           </h1>
           <p className="text-ink-soft">
-            {done ? "Generated safely, start to finish." : "Watch the pipeline work — every step happens inside a secure, encrypted space."}
+            {done ? "Generated safely, start to finish." : "Watch the pipeline work - every step happens inside a secure, encrypted space."}
           </p>
         </div>
 

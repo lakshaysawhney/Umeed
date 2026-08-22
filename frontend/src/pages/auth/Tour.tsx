@@ -6,9 +6,9 @@ import { Button, Card, MascotBubble, Screen } from "../../components/ui";
 import { useApp } from "../../lib/store";
 
 const SLIDES: { mood: MascotMood; title: string; body: string }[] = [
-  { mood: "wave", title: "Hi, I'm Bloom!", body: "I'll be with you the whole way through Umeed — in stories, in VR, and whenever you need a friendly face." },
+  { mood: "wave", title: "Hi, I'm Bloom!", body: "I'll be with you the whole way through Umeed - in stories, in VR, and whenever you need a friendly face." },
   { mood: "happy", title: "Personalized Stories", body: "We turn a photo you've consented to into a gentle video that walks your child through a real-life moment, before it happens." },
-  { mood: "calm", title: "VR Training", body: "When your child is ready, we can practice the same moments in calm, low-stimulation VR — I'll be right there the whole time." },
+  { mood: "calm", title: "VR Training", body: "When your child is ready, we can practice the same moments in calm, low-stimulation VR - I'll be right there the whole time." },
   { mood: "curious", title: "A suggested starting point", body: "Based on your child's profile, we'll suggest a first story to try together. You're always in control of what comes next." },
 ];
 

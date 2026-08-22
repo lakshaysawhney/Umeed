@@ -132,10 +132,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          {/* Persistent, small, scoped trust signal — always blue, never dominant */}
+          {/* Persistent, small, scoped trust signal - always blue, never dominant */}
           <NavLink
             to="/settings/privacy"
-            title="Your data is encrypted and protected — view privacy details"
+            title="Your data is encrypted and protected - view privacy details"
             className="flex items-center gap-1.5 rounded-full bg-trust-50 border border-trust-100 pl-3 pr-3.5 py-1.5 min-h-[36px] text-trust-700 hover:bg-trust-100/70 transition-colors shrink-0"
           >
             <ShieldCheck size={16} className="text-trust-500 shrink-0" />

@@ -8,7 +8,7 @@ export default function Accessibility() {
 
   return (
     <div data-accent="sage">
-      <SectionHeading title="Accessibility settings" subtitle="Adjust these anytime — changes apply immediately across Umeed." />
+      <SectionHeading title="Accessibility settings" subtitle="Adjust these anytime - changes apply immediately across Umeed." />
       <SettingsTabs />
 
       <div className="flex flex-col gap-5 max-w-2xl">
