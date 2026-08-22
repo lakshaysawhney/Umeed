@@ -33,11 +33,28 @@
     cursor.setAttribute('cursor', `fuse: true; fuseTimeout: ${window.AURA_CONFIG.gazeFuseMs}`);
   }
 
+  // Desktop-only convenience: mouse-drag look (look-controls) has no
+  // built-in "recenter" and it's easy for a tester to drag themselves
+  // into looking at the floor/a wall with no way back. Re-initializing
+  // the component resets its internal pitch/yaw state cleanly. This has
+  // no effect on the actual Cardboard experience (gyro-driven, and
+  // physically turning your head is already the "recenter").
+  function setupRecenter() {
+    const camera = document.querySelector('#user-rig a-camera');
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() !== 'r') return;
+      const controls = camera.getAttribute('look-controls');
+      camera.removeAttribute('look-controls');
+      camera.setAttribute('look-controls', controls);
+    });
+  }
+
   const scene = document.querySelector('a-scene');
   const start = () => {
     spawnPeers();
     placeTeacher();
     placeUser();
+    setupRecenter();
     AuraScenario.run();
   };
 
