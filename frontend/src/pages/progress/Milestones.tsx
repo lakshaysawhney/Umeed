@@ -15,12 +15,12 @@ export default function Milestones() {
     <div data-accent="yellow">
       <SectionHeading
         title="Milestones"
-        subtitle={`Predictable celebrations for ${child.name} — the same friendly moment, every single time.`}
+        subtitle={`Predictable celebrations for ${child.name} - the same friendly moment, every single time.`}
       />
 
       {milestones.length === 0 ? (
         <Card className="text-center py-10">
-          <p className="text-ink-soft">No milestones yet — they'll appear here as {child.name} completes activities.</p>
+          <p className="text-ink-soft">No milestones yet - they'll appear here as {child.name} completes activities.</p>
         </Card>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -44,7 +44,7 @@ export default function Milestones() {
 
       <Card className="mt-6 bg-cream-100 border-none">
         <p className="text-ink-soft text-sm m-0">
-          Every milestone plays the same gentle chime and the same mascot animation — no streaks,
+          Every milestone plays the same gentle chime and the same mascot animation - no streaks,
           no countdowns, no leaderboard. Progress here is always about {child.name}, not a comparison.
         </p>
       </Card>
