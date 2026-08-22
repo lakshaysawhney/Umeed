@@ -33,7 +33,7 @@ export default function StoryRemix() {
           <Mascot mood="curious" size={56} />
           <div>
             <h1 className="text-2xl font-semibold text-ink m-0">Remix "{story.title}"</h1>
-            <p className="text-ink-soft m-0 text-sm">Swap the location or cast — no full re-generation needed.</p>
+            <p className="text-ink-soft m-0 text-sm">Swap the location or cast - no full re-generation needed.</p>
           </div>
         </div>
 
@@ -73,7 +73,7 @@ export default function StoryRemix() {
         {remixing ? (
           <Card className="text-center py-8">
             <Mascot mood="thinking" size={64} />
-            <p className="text-ink-soft mt-3">Swapping the scene — this is quick since we're reusing the base story…</p>
+            <p className="text-ink-soft mt-3">Swapping the scene - this is quick since we're reusing the base story…</p>
           </Card>
         ) : (
           <>

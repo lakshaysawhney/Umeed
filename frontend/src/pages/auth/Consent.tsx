@@ -4,10 +4,10 @@ import { ShieldCheck, Lock, Cpu, EyeOff, Trash2, CheckCircle2 } from "lucide-rea
 import { Button, Card, Screen, TrustBadge } from "../../components/ui";
 
 const PIPELINE_STEPS = [
-  { icon: Lock, title: "Encrypted on upload", body: "Your child's photo is encrypted the moment it leaves this device — before it touches any network." },
-  { icon: Cpu, title: "Processed inside a TEE", body: "Generation runs inside a Trusted Execution Environment (TEE) — an isolated, sealed compute space. Not even Umeed engineers can view the raw image during processing." },
+  { icon: Lock, title: "Encrypted on upload", body: "Your child's photo is encrypted the moment it leaves this device - before it touches any network." },
+  { icon: Cpu, title: "Processed inside a TEE", body: "Generation runs inside a Trusted Execution Environment (TEE) - an isolated, sealed compute space. Not even Umeed engineers can view the raw image during processing." },
   { icon: EyeOff, title: "Never used for training", body: "Your child's likeness is never used to train shared models and is never shown to, or shared with, anyone outside your care team." },
-  { icon: Trash2, title: "Deletable anytime", body: "You can permanently delete any photo or generated video at any time from Settings — deletion is immediate and irreversible." },
+  { icon: Trash2, title: "Deletable anytime", body: "You can permanently delete any photo or generated video at any time from Settings - deletion is immediate and irreversible." },
 ];
 
 export default function Consent() {
@@ -61,7 +61,7 @@ export default function Consent() {
             />
           </div>
           <Button size="lg" disabled={!allAgreed} onClick={() => navigate("/onboarding/tour")} className="mt-6 w-full">
-            I agree — continue
+            I agree - continue
           </Button>
           <p className="text-ink-faint text-xs text-center mt-3">
             You can review or withdraw consent anytime in Settings → Privacy & Security.

@@ -99,7 +99,7 @@ export function ProgressBar({ value, max = 100 }: { value: number; max?: number 
   );
 }
 
-/* ---------- Emoji reaction — large tap targets, motor-friendly ---------- */
+/* ---------- Emoji reaction - large tap targets, motor-friendly ---------- */
 
 export const REACTIONS = [
   { key: "happy", emoji: "😄", label: "Happy" },

@@ -49,12 +49,12 @@ export default function DevicePairing() {
         <Card className="mt-5 flex items-center gap-3 bg-sage-50 border-sage-100">
           <CheckCircle2 size={22} className="text-sage-600 shrink-0" />
           <p className="text-sage-800 text-sm m-0">
-            Once paired, you'll always be able to remove the headset or tap the pause gesture — no confirmation needed.
+            Once paired, you'll always be able to remove the headset or tap the pause gesture - no confirmation needed.
           </p>
         </Card>
 
         <Button size="lg" className="w-full mt-6" onClick={() => navigate(`/vr/${scenario.id}/briefing`)}>
-          Device paired — continue
+          Device paired - continue
         </Button>
       </div>
     </div>

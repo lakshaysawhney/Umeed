@@ -101,7 +101,7 @@ export default function Login() {
           </form>
         </Card>
         <p className="text-center text-ink-faint text-xs mt-4">
-          This is a demo build with mock data — no real accounts are created.
+          This is a demo build with mock data - no real accounts are created.
         </p>
       </div>
     </Screen>
