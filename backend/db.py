@@ -30,24 +30,36 @@ if DATABASE_URL:
     DATABASE_URL = urlunparse(parsed)
 
 REDIS_HOST = os.getenv("REDIS_HOST")
-REDIS_PORT = int(os.getenv("REDIS_PORT"))
+REDIS_PORT = int(os.getenv("REDIS_PORT") or 6379)
 REDIS_PASSWORD = os.getenv("REDIS_PASSWORD")
 REDIS_SSL = os.getenv("REDIS_SSL")
 
-engine = create_async_engine(
-    DATABASE_URL, 
-    echo=False,
-    connect_args=connect_args
+engine = (
+    create_async_engine(
+        DATABASE_URL,
+        echo=False,
+        connect_args=connect_args,
+    )
+    if DATABASE_URL
+    else None
 )
-async_session = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+async_session = (
+    async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+    if engine is not None
+    else None
+)
 
 Base = declarative_base()
 
 async def init_db():
+    if engine is None:
+        return
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
 async def get_db():
+    if async_session is None:
+        raise RuntimeError("DATABASE_URL is not configured")
     async with async_session() as session:
         yield session
 

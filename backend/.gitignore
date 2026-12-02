@@ -4,3 +4,5 @@ env
 outputs
 .env
 __pycache__
+.venv
+tts_cache
