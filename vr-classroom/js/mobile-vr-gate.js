@@ -41,6 +41,9 @@
   }
 
   async function enterVrFlow() {
+    if (window.AuraSpeech && window.AuraSpeech.unlock) {
+      window.AuraSpeech.unlock();
+    }
     // iOS 13+ gates DeviceOrientation/DeviceMotion behind an explicit,
     // must-be-from-a-tap permission request. Android doesn't need this,
     // but the call is harmless (just absent) there.
