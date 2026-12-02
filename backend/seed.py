@@ -1,5 +1,6 @@
 import asyncio
-from db import init_db, async_session, Job
+from db import init_db, async_session
+from schemas import Job
 
 async def seed_data():
     print("[Seed] Initializing database tables...")

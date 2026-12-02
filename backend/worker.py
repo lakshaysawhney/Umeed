@@ -1,6 +1,7 @@
 import asyncio
 from arq.connections import RedisSettings
-from db import async_session, Job, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, REDIS_SSL
+from db import async_session, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, REDIS_SSL
+from schemas import Job
 from pipeline import swap_face_async
 
 async def swap_face_task(ctx, job_id: str):
