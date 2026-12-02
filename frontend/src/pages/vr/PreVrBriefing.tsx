@@ -1,13 +1,48 @@
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Hand, ShieldAlert } from "lucide-react";
+import { Hand, Languages, ShieldAlert } from "lucide-react";
 import { Mascot } from "../../components/Mascot";
 import { Button, Card, MascotBubble, SectionHeading } from "../../components/ui";
-import { VR_SCENARIOS } from "../../mock/data";
+import { useApp } from "../../lib/store";
+import { CHILDREN, VR_SCENARIOS } from "../../mock/data";
+
+const VR_LANGUAGES = [
+  { code: "hinglish", label: "Hinglish" },
+  { code: "en", label: "English (India)" },
+  { code: "hi", label: "हिन्दी (Hindi)" },
+  { code: "pa", label: "ਪੰਜਾਬੀ (Punjabi)" },
+  { code: "mr", label: "मराठी (Marathi)" },
+  { code: "ta", label: "தமிழ் (Tamil)" },
+  { code: "te", label: "తెలుగు (Telugu)" },
+  { code: "bn", label: "বাংলা (Bengali)" },
+  { code: "gu", label: "ગુજરાતી (Gujarati)" },
+  { code: "kn", label: "ಕನ್ನಡ (Kannada)" },
+] as const;
 
 export default function PreVrBriefing() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { activeChildId, accessibility } = useApp();
+  const child = CHILDREN.find((c) => c.id === activeChildId) ?? CHILDREN[0];
   const scenario = VR_SCENARIOS.find((v) => v.id === id) ?? VR_SCENARIOS[0];
+  const [lang, setLang] = useState<string>("hinglish");
+
+  const isWebXrClassroom = scenario.id === "vr-classroom";
+
+  function startSession() {
+    if (isWebXrClassroom) {
+      const returnUrl = `${window.location.origin}/vr/${scenario.id}/debrief`;
+      const qs = new URLSearchParams({
+        child: child.name,
+        lang,
+        sound: String(accessibility.soundEnabled),
+        returnUrl,
+      });
+      window.location.href = `/vr-classroom/index.html?${qs.toString()}`;
+      return;
+    }
+    navigate(`/vr/${scenario.id}/debrief`);
+  }
 
   return (
     <div data-accent="coral" className="px-4 py-8">
@@ -16,18 +51,43 @@ export default function PreVrBriefing() {
 
         <Mascot mood="calm" size={120} />
         <MascotBubble className="text-left mt-4 mb-6">
-          Hi, it's me. We're about to visit the {scenario.setting.toLowerCase()} together. Take your time -
+          Hi {child.name}, it's me. We're about to visit the {scenario.setting.toLowerCase()} together. Take your time -
           I'll be right here the whole time, and you can stop whenever you want.
         </MascotBubble>
+
+        {isWebXrClassroom && (
+          <Card className="text-left mb-4 border-coral-100">
+            <div className="flex items-center gap-2 mb-3">
+              <Languages size={20} className="text-coral-600" />
+              <h3 className="font-semibold text-ink m-0">Spoken language in VR</h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {VR_LANGUAGES.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  onClick={() => setLang(l.code)}
+                  className={`min-h-[44px] px-3.5 rounded-pill text-sm font-medium border-2 transition-colors ${
+                    lang === l.code
+                      ? "border-coral-500 bg-coral-50 text-coral-700"
+                      : "border-border text-ink-soft hover:bg-cream-100"
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+          </Card>
+        )}
 
         <Card className="text-left mb-4 border-coral-100">
           <div className="flex items-center gap-2 mb-2">
             <Hand size={20} className="text-coral-600" />
-            <h3 className="font-semibold text-ink m-0">The pause gesture</h3>
+            <h3 className="font-semibold text-ink m-0">The pause control</h3>
           </div>
           <p className="text-ink-soft text-sm m-0">
-            Hold your hand up in front of you, anytime, to pause. A grown-up can also tap the
-            physical button on the side of the headset to exit immediately - no menus, no delay.
+            Look at the Pause button at the bottom of your desk anytime to take a calm breathing break,
+            or look at Exit to return here immediately - no menus, no delay.
           </p>
         </Card>
 
@@ -41,7 +101,7 @@ export default function PreVrBriefing() {
           </p>
         </Card>
 
-        <Button size="lg" className="w-full" onClick={() => navigate(`/vr/${scenario.id}/debrief`)}>
+        <Button size="lg" className="w-full" onClick={startSession}>
           I'm ready to begin
         </Button>
         <p className="text-ink-faint text-xs mt-3">This starts the {scenario.title} scenario now.</p>
