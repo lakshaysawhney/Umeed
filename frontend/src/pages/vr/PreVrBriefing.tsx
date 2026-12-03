@@ -19,6 +19,11 @@ const VR_LANGUAGES = [
   { code: "kn", label: "ಕನ್ನಡ (Kannada)" },
 ] as const;
 
+const WEBXR_SCENARIO_PATHS: Record<string, string> = {
+  "vr-classroom": "/vr-classroom/index.html",
+  "vr-barbershop": "/vr-barbershop/index.html",
+};
+
 export default function PreVrBriefing() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -27,10 +32,10 @@ export default function PreVrBriefing() {
   const scenario = VR_SCENARIOS.find((v) => v.id === id) ?? VR_SCENARIOS[0];
   const [lang, setLang] = useState<string>("hinglish");
 
-  const isWebXrClassroom = scenario.id === "vr-classroom";
+  const webXrPath = WEBXR_SCENARIO_PATHS[scenario.id];
 
   function startSession() {
-    if (isWebXrClassroom) {
+    if (webXrPath) {
       const returnUrl = `${window.location.origin}/vr/${scenario.id}/debrief`;
       const qs = new URLSearchParams({
         child: child.name,
@@ -38,7 +43,7 @@ export default function PreVrBriefing() {
         sound: String(accessibility.soundEnabled),
         returnUrl,
       });
-      window.location.href = `/vr-classroom/index.html?${qs.toString()}`;
+      window.location.href = `${webXrPath}?${qs.toString()}`;
       return;
     }
     navigate(`/vr/${scenario.id}/debrief`);
@@ -55,7 +60,7 @@ export default function PreVrBriefing() {
           I'll be right here the whole time, and you can stop whenever you want.
         </MascotBubble>
 
-        {isWebXrClassroom && (
+        {Boolean(webXrPath) && (
           <Card className="text-left mb-4 border-coral-100">
             <div className="flex items-center gap-2 mb-3">
               <Languages size={20} className="text-coral-600" />

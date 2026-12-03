@@ -20,6 +20,8 @@ export default function PostVrDebrief() {
   const lang = searchParams.get("lang");
   const notebookChecked = searchParams.get("notebookChecked") === "true";
   const rulesPracticed = searchParams.get("rulesPracticed") === "true";
+  const capeWorn = searchParams.get("capeWorn") === "true";
+  const sensorySteps = searchParams.get("sensorySteps");
 
   const [reaction, setReaction] = useState<ReactionKey | undefined>(() =>
     parseInitialFeeling(searchParams.get("feeling"))
@@ -37,11 +39,13 @@ export default function PostVrDebrief() {
           <MascotBubble>We made it through the {scenario.setting.toLowerCase()} together. Great job today!</MascotBubble>
         </div>
 
-        {(completed || peersGreeted || lang || notebookChecked || rulesPracticed) && (
+        {(completed || peersGreeted || lang || notebookChecked || rulesPracticed || capeWorn || sensorySteps) && (
           <div className="flex flex-wrap gap-2 mb-4">
             {completed && <Pill>Session completed</Pill>}
             {notebookChecked && <Pill>Notebook checked ★</Pill>}
             {rulesPracticed && <Pill tone="neutral">Classroom rules practiced</Pill>}
+            {capeWorn && <Pill>Cape worn calmly</Pill>}
+            {sensorySteps && <Pill tone="neutral">{sensorySteps} sensory steps completed</Pill>}
             {peersGreeted && <Pill tone="neutral">Greeted {peersGreeted} classmates</Pill>}
             {lang && <Pill tone="neutral">Language: {lang}</Pill>}
           </div>
