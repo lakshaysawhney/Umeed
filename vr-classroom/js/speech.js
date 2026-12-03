@@ -274,5 +274,31 @@ window.AuraSpeech = (function () {
     } catch {}
   }
 
-  return { unlock, speak, stop, pause, resume, repeatLast, warmAll, playChime };
+  // Soft two-tone school bell (calm, non-startling)
+  function playBell() {
+    if (cfg && cfg.params && cfg.params.sound === false) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      [659.25, 523.25].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const start = audioCtx.currentTime + idx * 0.35;
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.09, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.85);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.86);
+      });
+    } catch {}
+  }
+
+  return { unlock, speak, stop, pause, resume, repeatLast, warmAll, playChime, playBell };
 })();

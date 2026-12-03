@@ -109,8 +109,34 @@
     });
   }
 
+  function hideLectureStand() {
+    const room = document.querySelector('#classroom-room-entity');
+    if (!room) return;
+    const hidePodium = () => {
+      const root = room.getObject3D('mesh');
+      if (!root) return;
+      const box = new THREE.Box3();
+      root.traverse((node) => {
+        if (!node.isMesh) return;
+        const name = (node.name || '').toLowerCase();
+        if (name.includes('cube.044') || name.includes('cube_044') || name.includes('podium') || name.includes('lectern')) {
+          node.visible = false;
+          return;
+        }
+        // Fallback: match the front podium bounding box X:[-0.45,0.55] Z:[3.0,3.9]
+        box.setFromObject(node);
+        if (box.min.x > -0.6 && box.max.x < 0.7 && box.min.z > 2.9 && box.max.z < 4.0 && box.max.y < 1.8) {
+          node.visible = false;
+        }
+      });
+    };
+    if (room.getObject3D('mesh')) hidePodium();
+    room.addEventListener('model-loaded', hidePodium);
+  }
+
   const scene = document.querySelector('a-scene');
   const start = () => {
+    hideLectureStand();
     spawnPeers();
     placeTeacher();
     placeBlackboard();

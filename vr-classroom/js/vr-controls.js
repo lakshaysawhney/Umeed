@@ -95,7 +95,7 @@ window.AuraControls = (function () {
     const cfg = window.AURA_CONFIG;
     const summary = window.AuraScenario && window.AuraScenario.getSummary
       ? window.AuraScenario.getSummary()
-      : { completed: false, peersGreeted: 0, feeling: '' };
+      : { completed: false, peersGreeted: 0, feeling: '', notebookChecked: false, rulesPracticed: false };
 
     const target = cfg.params.returnUrl || '/vr/vr-classroom/debrief';
     const url = new URL(target, window.location.origin);
@@ -103,6 +103,8 @@ window.AuraControls = (function () {
     url.searchParams.set('peersGreeted', String(summary.peersGreeted));
     url.searchParams.set('lang', cfg.params.lang);
     if (summary.feeling) url.searchParams.set('feeling', summary.feeling);
+    if (summary.notebookChecked) url.searchParams.set('notebookChecked', 'true');
+    if (summary.rulesPracticed) url.searchParams.set('rulesPracticed', 'true');
     window.location.href = url.toString();
   }
 
