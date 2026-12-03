@@ -342,6 +342,7 @@ window.AuraScenario = (function () {
 
     const bbTarget = document.querySelector('#blackboard-copy-target');
     const nb = document.querySelector('#desk-notebook');
+    if (nb) nb.setAttribute('visible', 'true');
 
     const promptBoardLine = () => {
       setBlackboard('copy', { activeLine: lineIdx });
@@ -417,6 +418,8 @@ window.AuraScenario = (function () {
 
   function act5_feelingsAndDismissal() {
     currentAct = 'act5';
+    const nb = document.querySelector('#desk-notebook');
+    if (nb) nb.setAttribute('visible', 'false');
     setNpcAction('#teacher', 'lookAtUser');
 
     const afterFeelings = () => {

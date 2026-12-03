@@ -60,7 +60,7 @@
     </a-assets>
 
     <!-- Static classroom environment -->
-    <a-entity gltf-model="#classroom-room"></a-entity>
+    <a-entity id="classroom-room-entity" gltf-model="#classroom-room"></a-entity>
 
     <!-- Period Clock Badge below the existing wall clock -->
     <a-plane id="period-clock-badge" position="-0.22 2.40 4.78" rotation="0 180 0" width="1.15" height="0.26"
@@ -91,9 +91,9 @@
         </a-entity>
       </a-camera>
 
-      <!-- 3D Desk Notebook angled comfortably on child's desk -->
+      <!-- 3D Desk Notebook (only shown during Act 4 Blackboard Copying & Work Check) -->
       <a-plane id="desk-notebook" position="0 -0.22 -0.76" rotation="-44 0 0" width="0.52" height="0.29"
-               desk-notebook="copiedCount: 0; waitingWrite: false; checked: false"></a-plane>
+               visible="false" desk-notebook="copiedCount: 0; waitingWrite: false; checked: false"></a-plane>
 
       <!-- Main interactive prompt cards (fixed to seat, only visible when needed) -->
       <a-entity id="interactive-panel" position="0 -0.02 -1.25" visible="false">

@@ -98,9 +98,9 @@ AFRAME.registerComponent('npc-animator', {
       this.stateUntil = 0;
     }
 
-    let targetYaw = 0;
-    let targetPitch = Math.sin(t * 1.1) * 0.03;
-    let targetSpine = Math.sin(t * 1.4) * 0.025;
+    let targetYaw = Math.sin(t * 0.7) * 0.08;
+    let targetPitch = Math.sin(t * 1.3) * 0.06;
+    let targetSpine = Math.sin(t * 1.5) * 0.05;
     let targetRArm = 0;
     let targetRFore = 0;
     let targetLArm = 0;
@@ -169,28 +169,29 @@ AFRAME.registerComponent('npc-animator', {
     }
 
     if (this.state === 'speak') {
-      targetPitch = Math.sin(t * 3.8) * 0.09 + 0.04;
-      targetYaw += Math.sin(t * 1.7) * 0.08;
-      targetSpine = 0.05 + Math.sin(t * 2.1) * 0.035;
-      targetRArm = -0.22 + Math.sin(t * 2.4) * 0.14;
-      targetRFore = -0.35 + Math.cos(t * 2.4) * 0.18;
-      targetLArm = 0.15 + Math.cos(t * 1.9) * 0.08;
-      targetLFore = 0.22 + Math.sin(t * 1.9) * 0.10;
+      targetPitch = Math.sin(t * 4.2) * 0.16 + 0.05;
+      targetYaw += Math.sin(t * 2.0) * 0.14;
+      targetSpine = 0.10 + Math.sin(t * 2.4) * 0.06;
+      targetRArm = -0.55 + Math.sin(t * 2.8) * 0.28;
+      targetRFore = -0.65 + Math.cos(t * 2.8) * 0.30;
+      targetLArm = 0.40 + Math.cos(t * 2.2) * 0.20;
+      targetLFore = 0.45 + Math.sin(t * 2.2) * 0.22;
     } else if (this.state === 'nod') {
-      targetPitch = Math.sin(t * 6.5) * 0.22;
-      targetSpine = Math.sin(t * 6.5) * 0.05;
+      targetPitch = Math.sin(t * 7.0) * 0.35;
+      targetSpine = Math.sin(t * 7.0) * 0.10;
     } else if (this.state === 'wave') {
-      targetRArm = -1.35;
-      targetRFore = Math.sin(t * 6.0) * 0.35;
-      targetSpine = 0.04;
+      targetRArm = -1.75;
+      targetRFore = Math.sin(t * 6.5) * 0.55;
+      targetSpine = 0.08;
     } else if (this.state === 'raiseHand') {
-      targetRArm = -1.65;
-      targetRFore = -0.15;
+      targetRArm = -2.10;
+      targetRFore = -0.20;
+      targetSpine = 0.06;
     } else if (this.state === 'inspectDesk') {
-      targetSpine = 0.22;
-      targetPitch = 0.30;
-      targetRArm = -0.35;
-      targetRFore = -0.45;
+      targetSpine = 0.32;
+      targetPitch = 0.38;
+      targetRArm = -0.50;
+      targetRFore = -0.60;
     }
 
     const alpha = 1 - Math.exp(-7 * dt);
