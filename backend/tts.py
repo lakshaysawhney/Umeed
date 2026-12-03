@@ -159,7 +159,7 @@ async def _synthesize_to_cache(text: str, lang: str, role: VoiceRole) -> str:
 
 @router.post("/warm")
 async def warm_speech(req: WarmRequest):
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(6)
 
     async def _warm_one(item: WarmItem):
         async with sem:
@@ -168,8 +168,8 @@ async def warm_speech(req: WarmRequest):
             except Exception:
                 pass
 
-    await asyncio.gather(*[_warm_one(it) for it in req.items[:30]])
-    return {"warmed": len(req.items[:30])}
+    await asyncio.gather(*[_warm_one(it) for it in req.items[:60]])
+    return {"warmed": len(req.items[:60])}
 
 
 @router.post("")
