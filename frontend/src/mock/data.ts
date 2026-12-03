@@ -92,7 +92,8 @@ export interface VrScenario {
 }
 
 export const VR_SCENARIOS: VrScenario[] = [
-  { id: "vr-classroom", title: "Classroom", setting: "School", description: "Practice sitting through a lesson and raising a hand.", duration: "4 min", accent: "sage" },
+  { id: "vr-classroom", title: "Classroom", setting: "School", description: "Practice sitting through a lesson and raising a hand.", duration: "10 min", accent: "sage" },
+  { id: "vr-barbershop", title: "Barbershop", setting: "Salon", description: "Practice sitting in the barber chair, wearing the cape, and staying calm with spray, trimmer, and scissors.", duration: "10 min", accent: "coral" },
   { id: "vr-airport", title: "Airport", setting: "Travel", description: "Security line, boarding announcements, waiting areas.", duration: "6 min", accent: "coral" },
   { id: "vr-playground", title: "Playground", setting: "Outdoor", description: "Turn-taking, sharing equipment, group play.", duration: "5 min", accent: "sage" },
   { id: "vr-grocery", title: "Grocery Store", setting: "Community", description: "Navigating aisles, checkout line, staying with a grown-up.", duration: "5 min", accent: "yellow" },
