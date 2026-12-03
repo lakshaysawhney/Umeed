@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <title>AuraVR - Interactive Classroom</title>
+  <title>Umeed VR - Classroom (English Period)</title>
   <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
   <style>
@@ -39,22 +39,19 @@
   </style>
 </head>
 <body>
-  <div id="vr-hint">Insert phone into Google Cardboard &middot; look at a card for ~2s to choose</div>
-  <div id="pc-hint">Desktop testing: click-drag to look around &middot; press <kbd>R</kbd> to recenter the view</div>
+  <div id="vr-hint">Insert phone into Google Cardboard &middot; look at a card, blackboard, notebook, or classmate for ~1.8s</div>
+  <div id="pc-hint">Desktop testing: click-drag to look around &middot; press <kbd>R</kbd> to recenter</div>
 
-  <!-- Mobile-only gates. Hidden by default; mobile-vr-gate.js shows the
-       right one based on device + orientation. Desktop never sees these. -->
   <div id="rotate-gate" class="mobile-gate">
     <div class="icon">📱</div>
     <p>Rotate your phone sideways to start</p>
   </div>
   <div id="enter-vr-gate" class="mobile-gate">
     <button id="enter-vr-btn">Tap to Enter VR</button>
-    <p style="margin-top:16px; opacity:0.8; font-size:14px;">This turns on fullscreen and head tracking, then insert your phone into the Cardboard.</p>
+    <p style="margin-top:16px; opacity:0.8; font-size:14px;">Turns on fullscreen &amp; head tracking, then place phone into Cardboard.</p>
   </div>
 
   <a-scene background="color: #2b2b3a" renderer="antialias: true; powerPreference: high-performance; precision: mediump">
-
     <a-assets timeout="20000">
       <a-asset-item id="classroom-room" src="models/classroom_environment.glb"></a-asset-item>
       <a-asset-item id="teacher-model" src="models/teacher.glb"></a-asset-item>
@@ -62,32 +59,30 @@
       <a-asset-item id="student-male" src="models/student_male.glb"></a-asset-item>
     </a-assets>
 
-    <!-- Static room. Position/rotation left at origin: this is exactly how
-         it sits in the source .blend, and the character positions in
-         config.js were derived relative to that same origin. -->
-    <a-entity gltf-model="#classroom-room"></a-entity>
+    <!-- Static classroom environment -->
+    <a-entity id="classroom-room-entity" gltf-model="#classroom-room"></a-entity>
 
-    <!-- Peer students are spawned here at runtime by app.js from config.js -->
+    <!-- Period Clock Badge below the existing wall clock -->
+    <a-plane id="period-clock-badge" position="-0.22 2.40 4.78" rotation="0 180 0" width="1.15" height="0.26"
+             canvas-card="label: Period 1: English (10m); bg: #0F172A; border: #38BDF8; fontSize: 42; widthPx: 512; heightPx: 128"></a-plane>
+
+    <!-- Front blackboard visual display + invisible gaze target for copying -->
+    <a-plane id="blackboard-screen" position="0.16 1.65 4.56" rotation="0 180 0" width="3.6" height="1.15"></a-plane>
+    <a-plane id="blackboard-copy-target" position="0.16 1.65 4.53" rotation="0 180 0" width="3.4" height="1.05"
+             visible="false" material="opacity: 0; transparent: true; depthWrite: false"></a-plane>
+
+    <!-- Peer students spawned by app.js -->
     <a-entity id="peers"></a-entity>
 
-    <!-- Teacher: position/rotation set at runtime from config.js -->
-    <a-entity id="teacher" gltf-model="#teacher-model" fix-mixamo-transform>
-      <a-text id="teacher-subtitle"
-              value=""
-              position="0 2.1 0"
-              align="center"
-              color="#FFFFFF"
-              scale="0.6 0.6 0.6"
-              geometry="primitive: plane; width: 3.4; height: 0.5"
-              material="color: #1A237E; opacity: 0.85">
-      </a-text>
-    </a-entity>
+    <!-- Teacher -->
+    <a-entity id="teacher" gltf-model="#teacher-model" fix-mixamo-transform npc-animator="prefix: mixamorig4:"></a-entity>
 
-    <!-- Child's seat: position/rotation set at runtime from config.js -->
+    <!-- Child's seat & stereo-safe 3D interaction surfaces -->
     <a-entity id="user-rig">
       <a-camera position="0 0 0" look-controls="pointerLockEnabled: false" wasd-controls="enabled: false">
         <a-entity id="gaze-cursor"
                   cursor="fuse: true; fuseTimeout: 1800"
+                  raycaster="objects: .gazeable"
                   position="0 0 -0.7"
                   geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
                   material="color: #00E676; shader: flat"
@@ -96,37 +91,42 @@
         </a-entity>
       </a-camera>
 
-      <!-- Choice cards: children of the SEAT (not the camera), so they sit
-           still in front of the child instead of swinging with head-look. -->
-      <a-entity id="interactive-panel" position="0 -0.1 -1.3" visible="false">
-        <a-entity id="choice-a" position="-0.45 0 0"
-                  geometry="primitive: plane; width: 0.42; height: 0.28"
-                  material="color: #0288D1"
-                  text="value: A) Mars; align: center; width: 1.6; color: white">
-        </a-entity>
-        <a-entity id="choice-b" position="0.45 0 0"
-                  geometry="primitive: plane; width: 0.42; height: 0.28"
-                  material="color: #D32F2F"
-                  text="value: B) Jupiter; align: center; width: 1.6; color: white">
-        </a-entity>
+      <!-- 3D Desk Notebook (only shown during Act 4 Blackboard Copying & Work Check) -->
+      <a-plane id="desk-notebook" position="0 -0.22 -0.76" rotation="-44 0 0" width="0.52" height="0.29"
+               visible="false" desk-notebook="copiedCount: 0; waitingWrite: false; checked: false"></a-plane>
+
+      <!-- Main interactive prompt cards (fixed to seat, only visible when needed) -->
+      <a-entity id="interactive-panel" position="0 -0.02 -1.25" visible="false">
+        <a-plane id="card-1" width="0.50" height="0.26" visible="false"></a-plane>
+        <a-plane id="card-2" width="0.50" height="0.26" visible="false"></a-plane>
+        <a-plane id="card-3" width="0.40" height="0.20" visible="false"></a-plane>
+        <a-plane id="card-4" width="0.40" height="0.20" visible="false"></a-plane>
+      </a-entity>
+
+      <!-- Compact, always-accessible 3D desk comfort dock -->
+      <a-entity id="desk-dock" position="0 -0.37 -1.10">
+        <a-plane id="ctrl-pause" class="gazeable" position="-0.28 0 0" width="0.22" height="0.09"></a-plane>
+        <a-plane id="ctrl-repeat" class="gazeable" position="0 0 0" width="0.22" height="0.09"></a-plane>
+        <a-plane id="ctrl-exit" class="gazeable" position="0.28 0 0" width="0.22" height="0.09"></a-plane>
       </a-entity>
     </a-entity>
 
-    <!-- Lighting: the room was reading as almost pitch-black (only ambient
-         0.8 + one weak directional 0.45, no fill from below/behind, and no
-         scene background so any gap showed pure black void — bad for kids
-         with anxiety around dark/unpredictable spaces). Hemisphere light
-         gives soft all-around fill without needing real-time shadows. -->
-    <a-light type="ambient" color="#FFFFFF" intensity="1.1"></a-light>
-    <a-light type="hemisphere" color="#FFFFFF" ground-color="#4a4a55" intensity="0.9"></a-light>
-    <a-light type="directional" position="-1 3 1" intensity="0.6" color="#FFF4E0"></a-light>
-    <a-light type="directional" position="2 3 -2" intensity="0.4" color="#E0EAFF"></a-light>
+    <!-- Calm, even lighting -->
+    <a-light id="light-ambient" type="ambient" color="#FFFFFF" intensity="1.1"></a-light>
+    <a-light id="light-hemi" type="hemisphere" color="#FFFFFF" ground-color="#4a4a55" intensity="0.9"></a-light>
+    <a-light id="light-dir1" type="directional" position="-1 3 1" intensity="0.6" color="#FFF4E0"></a-light>
+    <a-light id="light-dir2" type="directional" position="2 3 -2" intensity="0.4" color="#E0EAFF"></a-light>
   </a-scene>
 
   <script src="js/mobile-vr-gate.js"></script>
   <script src="js/fix-mixamo-transform.js"></script>
+  <script src="js/locales.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/canvas-ui.js"></script>
+  <script src="js/desk-ui.js"></script>
+  <script src="js/npc-animator.js"></script>
   <script src="js/speech.js"></script>
+  <script src="js/vr-controls.js"></script>
   <script src="js/scenario.js"></script>
   <script src="js/app.js"></script>
 </body>

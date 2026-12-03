@@ -1,14 +1,29 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Mascot } from "../../components/Mascot";
-import { Button, Card, EmojiReactionPicker, MascotBubble, SectionHeading, type ReactionKey } from "../../components/ui";
+import { Button, Card, EmojiReactionPicker, MascotBubble, Pill, REACTIONS, SectionHeading, type ReactionKey } from "../../components/ui";
 import { VR_SCENARIOS } from "../../mock/data";
+
+function parseInitialFeeling(raw: string | null): ReactionKey | undefined {
+  if (!raw) return undefined;
+  return REACTIONS.some((r) => r.key === raw) ? (raw as ReactionKey) : undefined;
+}
 
 export default function PostVrDebrief() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const scenario = VR_SCENARIOS.find((v) => v.id === id) ?? VR_SCENARIOS[0];
-  const [reaction, setReaction] = useState<ReactionKey | undefined>();
+
+  const completed = searchParams.get("completed") === "true";
+  const peersGreeted = searchParams.get("peersGreeted");
+  const lang = searchParams.get("lang");
+  const notebookChecked = searchParams.get("notebookChecked") === "true";
+  const rulesPracticed = searchParams.get("rulesPracticed") === "true";
+
+  const [reaction, setReaction] = useState<ReactionKey | undefined>(() =>
+    parseInitialFeeling(searchParams.get("feeling"))
+  );
   const [notes, setNotes] = useState("");
   const [saved, setSaved] = useState(false);
 
@@ -21,6 +36,16 @@ export default function PostVrDebrief() {
           <Mascot mood="happy" size={56} />
           <MascotBubble>We made it through the {scenario.setting.toLowerCase()} together. Great job today!</MascotBubble>
         </div>
+
+        {(completed || peersGreeted || lang || notebookChecked || rulesPracticed) && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {completed && <Pill>Session completed</Pill>}
+            {notebookChecked && <Pill>Notebook checked ★</Pill>}
+            {rulesPracticed && <Pill tone="neutral">Classroom rules practiced</Pill>}
+            {peersGreeted && <Pill tone="neutral">Greeted {peersGreeted} classmates</Pill>}
+            {lang && <Pill tone="neutral">Language: {lang}</Pill>}
+          </div>
+        )}
 
         <Card className="mb-5">
           <p className="text-sm font-semibold text-ink mb-3">For your child: how did it feel?</p>
