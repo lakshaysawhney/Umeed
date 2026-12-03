@@ -76,5 +76,9 @@ vr_classroom_dir = os.path.abspath(os.path.join(base_dir, "..", "vr-classroom"))
 if os.path.isdir(vr_classroom_dir):
     app.mount("/vr-classroom", StaticFiles(directory=vr_classroom_dir, html=True), name="vr-classroom")
 
+vr_barbershop_dir = os.path.abspath(os.path.join(base_dir, "..", "vr-barbershop"))
+if os.path.isdir(vr_barbershop_dir):
+    app.mount("/vr-barbershop", StaticFiles(directory=vr_barbershop_dir, html=True), name="vr-barbershop")
+
 app.include_router(router)
 app.include_router(tts_router)
