@@ -34,6 +34,10 @@ REDIS_PORT = int(os.getenv("REDIS_PORT") or 6379)
 REDIS_PASSWORD = os.getenv("REDIS_PASSWORD")
 REDIS_SSL = os.getenv("REDIS_SSL")
 
+KIE_API_KEY = os.getenv("KIE_API_KEY")
+KIE_API_BASE_URL = os.getenv("KIE_API_BASE_URL", "https://api.kie.ai")
+KIE_CALLBACK_URL = os.getenv("KIE_CALLBACK_URL")
+
 engine = (
     create_async_engine(
         DATABASE_URL,
