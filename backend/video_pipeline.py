@@ -9,7 +9,7 @@ from typing import Any, Awaitable, Callable, Dict, Optional
 import httpx
 from dotenv import load_dotenv
 
-from models import KLING_KEYFRAME_MODEL, KLING_REFERENCE_MODEL
+from models import BYTEDANCE_T2V_MODEL, BYTEDANCE_I2V_MODEL
 
 load_dotenv()
 
@@ -32,35 +32,50 @@ def _get_headers(api_key: Optional[str] = None) -> Dict[str, str]:
     }
 
 
+GROK_T2V_MODEL = "grok-imagine/text-to-video"
+
+
 def build_kie_payload(model: str, settings: Dict[str, Any]) -> Dict[str, Any]:
-    """Build a strict Kie.ai createTask request payload matching the Kling 4.0 Flash OpenAPI spec."""
-    input_data: Dict[str, Any] = {
-        "prompt": settings["prompt"],
-        "duration": settings.get("duration", 5),
-        "resolution": settings.get("resolution", "720p"),
-    }
-
-    if settings.get("aspect_ratio") is not None:
-        input_data["aspect_ratio"] = settings["aspect_ratio"]
-
-    if model == KLING_KEYFRAME_MODEL:
-        if settings.get("first_frame_url"):
-            input_data["first_frame_url"] = settings["first_frame_url"]
-    elif model == KLING_REFERENCE_MODEL:
-        if settings.get("image_urls") is not None:
-            input_data["image_urls"] = settings["image_urls"]
-        if settings.get("video_urls") is not None:
-            input_data["video_urls"] = settings["video_urls"]
-        if settings.get("keep_original_sound") is not None:
-            input_data["keep_original_sound"] = settings["keep_original_sound"]
-        if settings.get("elements") is not None:
-            cleaned_elements = []
-            for elem in settings["elements"]:
-                cleaned = {k: v for k, v in elem.items() if v is not None}
-                cleaned_elements.append(cleaned)
-            input_data["elements"] = cleaned_elements
+    """Build a Kie.ai createTask request payload for ByteDance V1 Lite (or Grok fallback) video models."""
+    if model == GROK_T2V_MODEL:
+        raw_ar = settings.get("aspect_ratio") or "16:9"
+        allowed_grok_ar = {"16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3"}
+        grok_ar = raw_ar if raw_ar in allowed_grok_ar else "16:9"
+        raw_res = settings.get("resolution") or "480p"
+        grok_res = "720p" if raw_res in ("720p", "1080p") else "480p"
+        raw_dur = int(settings.get("duration", 5))
+        grok_dur = "10" if raw_dur >= 10 else "6"
+        input_data: Dict[str, Any] = {
+            "prompt": settings["prompt"],
+            "aspect_ratio": grok_ar,
+            "mode": "normal",
+            "duration": grok_dur,
+            "resolution": grok_res,
+        }
     else:
-        raise ValueError(f"Unsupported Kling 4.0 Flash model: {model}")
+        input_data = {
+            "prompt": settings["prompt"],
+            "duration": str(settings.get("duration", 5)),
+            "resolution": settings.get("resolution", "720p"),
+            "camera_fixed": bool(settings.get("camera_fixed", False)),
+        }
+
+        if settings.get("enable_safety_checker") is not None:
+            input_data["enable_safety_checker"] = bool(settings["enable_safety_checker"])
+
+        seed = settings.get("seed")
+        if seed is not None and int(seed) >= 0:
+            input_data["seed"] = int(seed)
+
+        if model == BYTEDANCE_T2V_MODEL:
+            if settings.get("aspect_ratio") is not None:
+                input_data["aspect_ratio"] = settings["aspect_ratio"]
+        elif model == BYTEDANCE_I2V_MODEL:
+            if not settings.get("image_url"):
+                raise ValueError(f"image_url is required for {BYTEDANCE_I2V_MODEL}")
+            input_data["image_url"] = settings["image_url"]
+        else:
+            raise ValueError(f"Unsupported video model: {model}")
 
     payload: Dict[str, Any] = {
         "model": model,
@@ -99,7 +114,7 @@ def extract_result_url(task_data: Dict[str, Any]) -> Optional[str]:
     return None
 
 
-async def create_kling_task(
+async def create_kie_task(
     payload: Dict[str, Any],
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
@@ -130,7 +145,7 @@ async def create_kling_task(
     return task_id
 
 
-async def get_kling_task_details(
+async def get_kie_task_details(
     task_id: str,
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
@@ -175,7 +190,7 @@ async def download_video_async(
         filename = os.path.basename(output_video)
     else:
         suffix = job_id or str(int(time.time()))
-        filename = f"kling_{suffix}.mp4"
+        filename = f"bytedance_{suffix}.mp4"
 
     abs_output = os.path.abspath(os.path.join(outputs_dir, filename))
 
@@ -208,13 +223,11 @@ async def generate_video_async(
     base_url: Optional[str] = None,
     client: Optional[httpx.AsyncClient] = None,
 ) -> Dict[str, Any]:
-    """Submit a Kling 4.0 Flash video task to Kie.ai, poll until completion, and download the output MP4."""
-    payload = build_kie_payload(model, settings)
-    print(f"[VideoPipeline] Submitting task to Kie.ai ({model}) for Job {job_id}...")
-
-    async def _run(http_client: httpx.AsyncClient) -> Dict[str, Any]:
-        task_id = await create_kling_task(payload, api_key=api_key, base_url=base_url, client=http_client)
-        print(f"[VideoPipeline] Kie.ai task created: {task_id} (Job {job_id})")
+    async def _run_model(http_client: httpx.AsyncClient, active_model: str) -> Dict[str, Any]:
+        payload = build_kie_payload(active_model, settings)
+        print(f"[VideoPipeline] Submitting task to Kie.ai ({active_model}) for Job {job_id}...")
+        task_id = await create_kie_task(payload, api_key=api_key, base_url=base_url, client=http_client)
+        print(f"[VideoPipeline] Kie.ai task created: {task_id} (Job {job_id}, model={active_model})")
 
         if on_task_created is not None:
             await on_task_created(task_id)
@@ -223,7 +236,7 @@ async def generate_video_async(
         interval = initial_poll_interval
 
         while True:
-            task_data = await get_kling_task_details(
+            task_data = await get_kie_task_details(
                 task_id, api_key=api_key, base_url=base_url, client=http_client
             )
             state = task_data.get("state")
@@ -248,9 +261,9 @@ async def generate_video_async(
                 }
 
             if state == "fail":
-                fail_code = task_data.get("failCode") or "unknown"
+                fail_code = str(task_data.get("failCode") or "unknown")
                 fail_msg = task_data.get("failMsg") or "Video generation failed"
-                raise RuntimeError(f"Kling generation failed (code={fail_code}): {fail_msg}")
+                raise RuntimeError(f"Video generation failed (code={fail_code}): {fail_msg}")
 
             if time.monotonic() >= deadline:
                 raise TimeoutError(
@@ -260,6 +273,18 @@ async def generate_video_async(
             await asyncio.sleep(interval)
             interval = min(interval * 1.5, max_poll_interval)
 
+    async def _run(http_client: httpx.AsyncClient) -> Dict[str, Any]:
+        try:
+            return await _run_model(http_client, model)
+        except RuntimeError as exc:
+            if model == BYTEDANCE_T2V_MODEL and "code=500" in str(exc):
+                print(
+                    f"[VideoPipeline] {BYTEDANCE_T2V_MODEL} returned upstream 500 for Job {job_id}; "
+                    f"retrying with {GROK_T2V_MODEL}..."
+                )
+                return await _run_model(http_client, GROK_T2V_MODEL)
+            raise
+
     if client is not None:
         return await _run(client)
 
@@ -268,27 +293,28 @@ async def generate_video_async(
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Kie.ai Kling 4.0 Flash Video Generation Pipeline")
+    parser = argparse.ArgumentParser(description="Kie.ai ByteDance V1 Lite Video Generation Pipeline")
     parser.add_argument("-p", "--prompt", required=True, help="Video generation prompt")
     parser.add_argument(
         "-m",
         "--model",
-        default=KLING_KEYFRAME_MODEL,
-        choices=[KLING_KEYFRAME_MODEL, KLING_REFERENCE_MODEL],
-        help="Kling 4.0 Flash model variant",
+        default=BYTEDANCE_T2V_MODEL,
+        choices=[BYTEDANCE_T2V_MODEL, BYTEDANCE_I2V_MODEL],
+        help="ByteDance V1 Lite model variant",
     )
-    parser.add_argument("--first-frame", dest="first_frame_url", help="Optional first frame URL (keyframe model)")
-    parser.add_argument("-d", "--duration", type=int, default=5, help="Duration in seconds (3-20)")
-    parser.add_argument("--aspect-ratio", dest="aspect_ratio", help="Output aspect ratio")
+    parser.add_argument("--image-url", dest="image_url", help="Source image URL (for image-to-video)")
+    parser.add_argument("-d", "--duration", type=int, default=5, choices=[5, 10], help="Duration in seconds (5 or 10)")
+    parser.add_argument("-r", "--resolution", default="720p", choices=["480p", "720p", "1080p"], help="Output resolution")
+    parser.add_argument("--aspect-ratio", dest="aspect_ratio", default="16:9", help="Output aspect ratio (text-to-video)")
     parser.add_argument("-o", "--output", dest="output_video", help="Optional output .mp4 filename")
 
     args = parser.parse_args()
     cli_settings = {
         "prompt": args.prompt,
         "duration": args.duration,
-        "resolution": "720p",
+        "resolution": args.resolution,
         "aspect_ratio": args.aspect_ratio,
-        "first_frame_url": args.first_frame_url,
+        "image_url": args.image_url,
         "output_video": args.output_video,
     }
 

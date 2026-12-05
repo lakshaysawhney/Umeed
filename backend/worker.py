@@ -1,8 +1,12 @@
 from arq.connections import RedisSettings
-from db import async_session, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, REDIS_SSL
+from db import async_session, init_db, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, REDIS_SSL
 from schemas import Job, VideoJob
 from pipeline import swap_face_async
 from video_pipeline import generate_video_async
+
+
+async def startup(ctx):
+    await init_db()
 
 async def swap_face_task(ctx, job_id: str):
     print(f"[Worker] Starting face swap task for Job ID: {job_id}")
@@ -48,7 +52,7 @@ async def swap_face_task(ctx, job_id: str):
 
 
 async def generate_video_task(ctx, job_id: str):
-    print(f"[Worker] Starting Kling 4.0 Flash video task for VideoJob ID: {job_id}")
+    print(f"[Worker] Starting ByteDance V1 Lite video task for VideoJob ID: {job_id}")
 
     async with async_session() as db:
         job = await db.get(VideoJob, job_id)
@@ -105,9 +109,10 @@ async def generate_video_task(ctx, job_id: str):
 
 class WorkerSettings:
     functions = [swap_face_task, generate_video_task]
+    on_startup = startup
     job_timeout = 1200
     redis_settings = RedisSettings(
-        host=REDIS_HOST,
+        host=REDIS_HOST or "localhost",
         port=REDIS_PORT,
         password=REDIS_PASSWORD,
         ssl=REDIS_SSL.lower() in ("true", "1", "yes") if isinstance(REDIS_SSL, str) else bool(REDIS_SSL)
